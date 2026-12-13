@@ -1,0 +1,27 @@
+=== PC-90036 ZERO-FLOAT EXACT RATIONAL VERIFIER ===
+[1/4] Exact rational Cayley geometry & L-shaped checks: PASS
+      rank(D) = 4, det(K_unnorm) = -1680378221648195936697319350862313626952730445469218283893652735083778055294723622934430292866785175044375887624530346550967431221946223226646886681754145389076/1166662707902384342642689577891215671453718802990995349493527065788336431999897295291623338980902075196575725674965549490251564083406004482139593930229838734375 != 0
+[2/4] Theorem 2 Hadamard-weighted witness (D^T D = diag(0, 4/5, 4/5, 1/5, 1/5), det^2 = 1/4000): PASS
+[3/4] Continuous S^2 integer Bernstein certification at c = 406951/1000000 (2270 total patches): PASS
+      Face 0: Q1>0 True (5 patches), Q2>0 True (1149 patches)
+      Face 1: Q1>0 True (21 patches), Q2>0 True (1093 patches)
+      Face 2: Q1>0 True (1 patches), Q2>0 True (1 patches)
+[4/4] Running 6 adversarial negative & regression controls:
+      Control 1 (N_rat at c=50869/125000 > m): REJECTED as expected
+      Control 2 (Example 5 at c=707/2000 < 1/(2*sqrt(2))): CERTIFIED as expected
+      Control 3 (Example 5 at c=221/625 > 1/(2*sqrt(2))): REJECTED as expected
+      Control 4 (Rank-3 duplicate detector network): REJECTED as expected
+      Control 5 (Rank-4 singular-kernel network with det K == 0): REJECTED as expected
+      Control 6 (Non-orthogonal arm vector perturbation): REJECTED as expected
+Elapsed: 0.376s
+ALL EXACT RATIONAL CHECKS AND 6 CONTROLS PASSED (ZERO FLOATS)
+
+=== PC-90036 INDEPENDENT SVD & MONTE CARLO CROSS-CHECK ===
+[1/6] N_rat 50k-sky + Nelder-Mead min: m = 0.406951259931 at n = [-0.325203  0.890571  0.318005]
+[2/6] Baseline Example 5 check: m = 0.353553390593 == 1/(2*sqrt(2)) (0.353553390593)
+[3/6] C2 candidate N_* check: m = 0.406952791657 at n = [ 0.12357  -0.934551 -0.333683]
+[4/6] Theorems 1 & 2 Monte Carlo (2,000 nets + Hadamard): max m/s4=0.999969 <= 1, max m=0.336909 <= 1/sqrt(5), Hadamard err=6.66e-16
+[5/6] Theorem 3 isotropy equations residual lower check (30 starts): min ||R||^2 = 0.212911 > 0.2
+[6/6] Proposition 5 perturbation modulus (200 SO(3)^4 perturbations): max |dm|/bound = 0.479555 <= 1
+Elapsed: 9.442s
+ALL INDEPENDENT SVD & MONTE CARLO CHECKS PASSED
